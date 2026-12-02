@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#070609">
+  <title>Pour Rose</title>
+  <link rel="stylesheet" href="chapitre.css?v=balade">
+  <script type="module" src="chapitre.js?v=balade"></script>
+</head>
+<body>
+  <main id="attente">
+    <h1>Pour Rose</h1>
+    <p role="status" id="etat"></p>
+    <noscript>Active JavaScript pour ouvrir cette page.</noscript>
+    <a href="../annive_rose.html#amour">Retour à notre histoire</a>
+  </main>
+  <template id="anniversaire">
+    <main>
+      <section class="scene" id="lys" aria-labelledby="nom">
+        <header class="bandeau">
+          <a class="retour" href="../annive_rose.html#amour"><span aria-hidden="true">←</span> Notre histoire</a>
+          <label class="choisir">Version
+            <select id="version" aria-label="Choisir la fleur">
+              <option value="lys">Lys</option>
+              <option value="pivoine">Pivoine</option>
+              <option value="rose">Rose</option>
+            </select>
+          </label>
+          <time datetime="2026-12-04">04 / 12 / 2026</time>
+        </header>
+        <h1 id="nom">ROSE</h1>
+        <div class="fleur">
+          <img id="image-lys" alt="Un grand lys ouvert aux pétales recourbés, devant les lettres de ROSE." width="1122" height="1402">
+          <canvas aria-hidden="true" hidden></canvas>
+        </div>
+        <footer class="pied">
+          <div><p>Notre premier<br><em>anniversaire.</em></p><a class="entree-balade" href="#balade">Notre balade ↓</a></div>
+          <div class="actions">
+            <button type="button" class="mouvement" hidden aria-label="Mettre l’animation en pause"><span aria-hidden="true">Ⅱ</span></button>
+          </div>
+        </footer>
+      </section>
+      <section id="balade" aria-labelledby="titre-balade">
+        <div class="balade-ecran">
+          <div class="balade-jeu">
+            <header class="balade-entete">
+              <h2 id="titre-balade">À deux dans la neige</h2>
+              <a href="#lys">Revoir la fleur ↑</a>
+            </header>
+            <canvas class="clairiere" width="480" height="216" role="img" aria-label="Dans une clairière enneigée, Rose et son amoureux se rejoignent sous les lampadaires."></canvas>
+            <div class="replique">
+              <canvas class="visage" width="56" height="56" aria-hidden="true"></canvas>
+              <div><strong class="voix"></strong><p class="paroles"></p></div>
+            </div>
+            <div class="balade-commandes">
+              <span class="consigne">Défile pour avancer ↓</span>
+              <div>
+                <button type="button" class="precedente" aria-label="Réplique précédente">←</button>
+                <button type="button" class="suivante">Suite ↓</button>
+              </div>
+            </div>
+            <ol class="transcription" aria-label="Dialogue complet"></ol>
+            <p class="transcription annonce-finale" role="status"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </template>
+</body>
+</html>

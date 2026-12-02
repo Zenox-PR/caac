@@ -75,6 +75,14 @@ Dans les paramètres du dépôt GitHub, configurer **Pages** pour publier la bra
 
 Pour personnaliser les galeries, modifier les chemins des images dans `annive_rose.html` et conserver la structure des carrousels. Respecter exactement les noms et la casse des fichiers.
 
+## Préparer le premier anniversaire de couple
+
+Dans la dernière phrase de la lettre, les mots « 4 décembre » deviennent un lien discret vers `surprise/` à compter du **4 décembre 2026 à 00 h 00 en Europe/Paris** (3 décembre à 23 h 00 UTC). Le chapitre s’ouvre sur la fleur, puis le défilement mène à la balade et au feu d’artifice. La page des souvenirs et le nouveau chapitre se publient ensemble sur GitHub Pages. Les chemins relatifs fonctionnent aussi lorsque le site se trouve sous le nom du dépôt.
+
+### Ce qui reste confidentiel
+
+GitHub Pages sert des fichiers statiques. La présentation de la fleur est donc consultable dans les sources publiées. Pour le parcours de visite, les deux pages demandent l’en-tête HTTP `Date` au même hébergement, avec une requête fraîche. Avancer l’heure du téléphone ne déverrouille rien. Une page ouverte vérifie à nouveau à minuit, au retour au premier plan et à la reconnexion. Si le serveur est injoignable, elle attend une confirmation et réessaie.
+
 ## Photographies et contenu personnel
 
 Le site est public et ne comporte pas d’espace privé ni de code d’accès. Les photographies, textes et messages personnels appartiennent à leurs auteurs ; leur présence dans ce dépôt ne constitue pas une autorisation de réutilisation. Pour votre propre version, utilisez vos contenus et votre projet Firebase.

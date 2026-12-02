@@ -24,6 +24,17 @@
   --radius: 22px;
 }
 
+#invitation-surprise {
+  white-space: nowrap;
+  cursor: text;
+}
+
+#invitation-surprise:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
 *{ box-sizing: border-box; }
 html,body{ height:100%; }
 
