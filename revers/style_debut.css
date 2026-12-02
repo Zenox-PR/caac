@@ -105,6 +105,11 @@ h1 span { color: var(--rose-deep); font-style: italic; }
   box-shadow: 0 24px 70px rgba(75, 37, 53, .14), 0 3px 12px rgba(75, 37, 53, .05);
 }
 
+.btn.is-open .btn-front,
+.btn:not(.is-open) .btn-back {
+  pointer-events: none;
+}
+
 .btn-front {
   display: flex;
   flex-direction: column;
