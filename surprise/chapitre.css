@@ -114,6 +114,19 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .voix { color: #f0abc8; font-size: .95rem; }
 .paroles { margin-top: .35rem; font-size: clamp(.98rem, 2.1vw, 1.4rem); line-height: 1.36; }
 .paroles::before { content: "✦ "; color: #ffc98c; }
+.lecture-dessins {
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  height: clamp(180px, 49svh, 445px); overflow: hidden; background: #100e1d;
+}
+.clairiere[hidden], .lecture-dessins[hidden] { display: none; }
+.lecture-dessins img { width: 30%; height: 100%; object-fit: contain; opacity: .38; }
+.lecture-dessins img.active { width: 38%; opacity: 1; }
+.lecture-dessins:not([hidden]) + .replique .paroles { white-space: pre-line; }
+@media (max-width: 650px) {
+  .lecture-dessins { height: min(38svh, 290px); }
+  .lecture-dessins img { display: none; }
+  .lecture-dessins img.active { display: block; width: 100%; }
+}
 .balade-commandes { margin-top: .55rem; color: #d7cbdc; }
 .balade-commandes > div { margin-left: auto; display: flex; gap: .35rem; }
 .balade-commandes button { color: #fff5dd; border: 1px solid #65566e; background: #17121e; min-height: 44px; min-width: 44px; padding: .5rem .85rem; cursor: pointer; }
@@ -127,6 +140,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   .balade-ecran { padding-block: .35rem; }
   .balade-entete { margin-bottom: .2rem; }
   .clairiere { height: 36svh; min-height: 62px; }
+  .lecture-dessins { height: 36svh; min-height: 62px; }
   .replique { min-height: 3.8rem; grid-template-columns: 38px 1fr; padding: .4rem .8rem; }
   .paroles { font-size: .9rem; }
   .balade-commandes { margin-top: .15rem; }

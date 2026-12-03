@@ -1,4 +1,5 @@
 import { dessinerFeu, dureeFeu } from "./finale.js";
+import { lecture } from "./poeme.js";
 
 // Les positions décrivent la marche. Ensuite, les personnages restent côte à côte.
 const balade = [
@@ -14,6 +15,7 @@ const balade = [
   { voix: "Moi", texte: "Et puis il y a tout ce qu’on n’a pas pris en photo. Ta main dans la mienne. Ta tête quand tu essaies de rester sérieuse et que je me mets à rire." },
   { voix: "Moi", texte: "Tu es la première personne à qui j’ai envie de raconter ma journée. Même quand il ne s’est rien passé, j’ai quand même envie d’entendre ta voix." },
   { voix: "Moi", texte: "Je suis tellement heureux d’être avec toi. Dans un an, j’ai envie qu’on revienne ici et qu’on se rappelle tout ce qu’on aura encore vécu ensemble." },
+  ...lecture.map(page => ({ voix: "Moi", ...page })),
   { voix: "Moi", texte: "En attendant, garde ma main dans la tienne. Je t’aime, Rose. Joyeux premier anniversaire, mon amour." }
 ];
 
@@ -23,6 +25,9 @@ export async function initialiserBalade(source) {
   const toile = section.querySelector(".clairiere");
   const portrait = section.querySelector(".visage");
   const voix = section.querySelector(".voix");
+  const titre = section.querySelector("h2");
+  const titreBalade = titre.textContent;
+  const dessins = section.querySelector(".lecture-dessins");
   const paroles = section.querySelector(".paroles");
   const precedente = section.querySelector(".precedente");
   const suivante = section.querySelector(".suivante");
@@ -129,6 +134,17 @@ export async function initialiserBalade(source) {
       longueur = -1;
       debutTexte = maintenant;
       voix.textContent = ligne.voix;
+      titre.textContent = ligne.dessin ? "La dernière ligne" : titreBalade;
+      dessins.hidden = !ligne.dessin;
+      toile.hidden = Boolean(ligne.dessin);
+      if (ligne.dessin) {
+        for (const pose of dessins.children) {
+          if (!pose.hasAttribute("src")) pose.src = source("balade-" + pose.dataset.pose);
+          const active = pose.dataset.pose === ligne.dessin;
+          pose.classList.toggle("active", active);
+          pose.setAttribute("aria-hidden", String(!active));
+        }
+      }
       montrerPortrait(ligne.voix === "Rose" ? 2 : 1);
       precedente.disabled = etape === 0;
       suivante.textContent = derniere ? "Revoir la balade ↺" : "Suite ↓";
@@ -143,7 +159,7 @@ export async function initialiserBalade(source) {
     }
     const tempsFeu = !derniere ? -1 : preference.matches ? dureeFeu
       : Math.min(dureeFeu, maintenant - debutTexte - ligne.texte.length * 24 - 450);
-    paysage(etape, position - etape, tempsFeu);
+    if (!ligne.dessin) paysage(etape, position - etape, tempsFeu);
     if (tempsFeu === dureeFeu && !annonce.textContent) {
       annonce.textContent = "Le feu d’artifice illumine la clairière. Dans le ciel, « 1 AN » et un cœur rose.";
     }
