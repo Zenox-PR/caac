@@ -72,11 +72,7 @@ header{
 
 .brand{ display:flex; align-items:center; gap:10px; font-weight:900; letter-spacing:.3px; }
 
-.brand .dot{
-  width: 12px; height: 12px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--rose3), var(--gold));
-  box-shadow: 0 0 0 7px rgba(255,147,201,.18);
-}
+.brand img{ display:block; flex:none; border-radius:8px; }
 
 .menu{ display:flex; gap: 18px; align-items:center; }
 .menu a{
